@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Временная шкала: Освоение космоса</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0c0e1d 0%, #1a1a2e 100%);
+            color: #e0e0ff;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a0a0c0;
+            margin-top: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: calc(50% - 40px);
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            float: left;
+            clear: both;
+            margin-right: 60px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            float: right;
+            clear: both;
+            margin-left: 60px;
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: rgba(30, 30, 60, 0.8);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.8);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -50px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -50px;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .timeline-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            color: #d0d0ff;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .timeline-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-image:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #8080a0;
+            font-size: 0.95rem;
+            margin-top: 100px;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+                margin-bottom: 40px;
+                text-align: left !important;
+                float: none !important;
+                clear: both !important;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .timeline-content::before {
+                left: -40px !important;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>🚀 Освоение космоса</h1>
+            <p class="subtitle">История человечества в космосе - от первых спутников до межпланетных миссий</p>
+        </header>
+
+        <div class="timeline">
+            <!-- 1957 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">4 октября 1957</div>
+                    <h2 class="timeline-title">Первый искусственный спутник</h2>
+                    <p class="timeline-description">СССР запустил первый в мире искусственный спутник Земли. Это событие положило начало космической эре человечества и стало началом космической гонки между СССР и США.</p>
+                </div>
+            </div>
+
+            <!-- 1961 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">12 апреля 1961</div>
+                    <h2 class="timeline-title">Первый человек в космосе</h2>
+                    <p class="timeline-description">Юрий Гагарин на космическом корабле «Восток-1» совершил первый в истории человечества полёт в космос, облетев Землю за 108 минут. Этот полёт длился 1 час 48 минут.</p>
+                </div>
+            </div>
+
+            <!-- 1963 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">16 июня 1963</div>
+                    <h2 class="timeline-title">Первая женщина в космосе</h2>
+                    <p class="timeline-description">Валентина Терешкова стала первой женщиной-космонавтом, совершив полёт на корабле «Восток-6». Она провела в космосе почти трое суток и совершила 48 витков вокруг Земли.</p>
+                </div>
+            </div>
+
+            <!-- 1965 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">18 марта 1965</div>
+                    <h2 class="timeline-title">Первый выход в открытый космос</h2>
+                    <p class="timeline-description">Алексей Леонов совершил первый в истории выход человека в открытый космос. Выход продолжался 12 минут 9 секунд, и Леонов отдалился от корабля на 5.35 метра.</p>
+                </div>
+            </div>
+
+            <!-- 1969 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">20 июля 1969</div>
+                    <h2 class="timeline-title">Первые люди на Луне</h2>
+                    <p class="timeline-description">Аполлон-11 совершил посадку на Луну. Нил Армстронг и Базз Олдрин стали первыми людьми, ступившими на лунную поверхность. Армстронг произнес знаменитую фразу: «Маленький шаг для человека, но гигантский скачок для человечества».</p>
+                </div>
+            </div>
+
+            <!-- 1971 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">19 апреля 1971</div>
+                    <h2 class="timeline-title">Первая орбитальная станция</h2>
+                    <p class="timeline-description">СССР запустил первую в мире орбитальную станцию «Салют-1». Это стало началом эры долговременных пилотируемых орбитальных станций. Первая экспедиция на станцию отправилась 22 апреля 1971 года.</p>
+                </div>
+            </div>
+
+            <!-- 1981 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">12 апреля 1981</div>
+                    <h2 class="timeline-title">Первый полёт шаттла</h2>
+                    <p class="timeline-description">NASA осуществило первый полёт космического шаттла Columbia (STS-1). Это был первый в мире многоразовый космический корабль, который совершил 27 успешных миссий до 2003 года.</p>
+                </div>
+            </div>
+
+            <!-- 1998 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">20 ноября 1998</div>
+                    <h2 class="timeline-title">Начало строительства МКС</h2>
+                    <p class="timeline-description">Запущен первый модуль Международной космической станции - российский «Заря». Строительство станции продолжалось более 10 лет, и сегодня МКС является крупнейшим международным проектом в космосе.</p>
+                </div>
+            </div>
+
+            <!-- 2000 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">31 октября 2000</div>
+                    <h2 class="timeline-title">Постоянное присутствие на МКС</h2>
+                    <p class="timeline-description">На МКС прибыла первая долговременная экспедиция. С этого момента станция постоянно заселена людьми, что стало рекордом непрерывного присутствия человека в космосе.</p>
+                </div>
+            </div>
+
+            <!-- 2012 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">6 августа 2012</div>
+                    <h2 class="timeline-title">Марсоход «Кьюриосити» на Марсе</h2>
+                    <p class="timeline-description">Марсоход Curiosity успешно приземлился в кратере Гейла на Марсе. Это самый большой и продвинутый марсоход на тот момент, оснащённый лабораторией для поиска следов жизни.</p>
+                </div>
+            </div>
+
+            <!-- 2015 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">14 сентября 2015</div>
+                    <h2 class="timeline-title">Первое обнаружение гравитационных волн</h2>
+                    <p class="timeline-description">Обсерватория LIGO впервые зафиксировала гравитационные волны, предсказанные Эйнштейном 100 лет назад. Это открытие открыло новую эру в астрономии и изучении Вселенной.</p>
+                </div>
+            </div>
+
+            <!-- 2020 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">30 мая 2020</div>
+                    <h2 class="timeline-title">Первый коммерческий полёт к МКС</h2>
+                    <p class="timeline-description">Компания SpaceX запустила космический корабль Crew Dragon с астронавтами NASA на борту. Это был первый пилотируемый полёт частной компании к МКС, что открыло эру коммерческой космонавтики.</p>
+                </div>
+            </div>
+
+            <!-- 2021 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">18 февраля 2021</div>
+                    <h2 class="timeline-title">Марсоход «Персеверанс» на Марсе</h2>
+                    <p class="timeline-description">Марсоход Perseverance успешно приземлился на Марсе в кратере Езеро. Миссия включает поиск следов древней жизни, сбор образцов для возврата на Землю и испытания технологий для будущих миссий.</p>
+                </div>
+            </div>
+
+            <!-- 2023 -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">23 сентября 2023</div>
+                    <h2 class="timeline-title">Индия на Луне</h2>
+                    <p class="timeline-description">Индия стала четвёртой страной, успешно посадившей аппарат на Луну. Миссия Чандраян-3 прилунилась вблизи южного полюса Луны, что стало важным достижением в исследовании спутника Земли.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Временная шкала освоения космоса | Создано с ❤️ для образовательных целей</p>
+            <p>© 2026 Космическая история человечества</p>
+        </footer>
+    </div>
+
+    <script>
+        // Создание звёздного фона
+        const starsContainer = document.getElementById('stars');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Случайные размеры звёзд
+            const size = Math.random() * 3;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            // Случайное положение
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            
+            // Случайная задержка анимации
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            
+            starsContainer.appendChild(star);
+        }
+
+        // Анимация появления элементов при прокрутке
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+
+        // Немедленное показать первые элементы
+        setTimeout(() => {
+            timelineItems.forEach((item, index) => {
+                if (index < 3) {
+                    item.classList.add('visible');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
